@@ -6,25 +6,25 @@
 
     <title>Pennywise | Expense Tracker</title>
 
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
-    <!-- Main Dashboard -->
     <div class="dashboard">
-      <!-- Sidebar -->
+      <!-- SIDEBAR -->
       <aside class="sidebar">
-        <h2 class="logo">Pennywise<span>.</span></h2>
+        <div class="brand">
+          <div class="brand-icon">
+            <span>₹</span>
+          </div>
+          <h2 class="logo">Pennywise<span>.</span></h2>
+        </div>
 
         <nav>
-          <a href="#" class="active" data-section="dashboard"> Dashboard </a>
-
-          <a href="#" data-section="transactions"> Transactions </a>
-
-          <a href="#" data-section="analytics"> Analytics </a>
-
-          <a href="#" data-section="settings"> Settings </a>
+          <a href="#" class="active" data-section="dashboard">Dashboard</a>
+          <a href="#" data-section="transactions">Transactions</a>
+          <a href="#" data-section="analytics">Analytics</a>
+          <a href="#" data-section="settings">Settings</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -32,230 +32,234 @@
         </div>
       </aside>
 
-      <!-- Main Content -->
-      
-<main class="main-content">
-
-    <!-- DASHBOARD SECTION -->
-
-    <section id="dashboard" class="page-section">
-
-        <header class="header">
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section">
+          <header class="header">
             <div>
-                <h1>Dashboard</h1>
-                <p>Welcome back! Here's your financial overview.</p>
+              <h1>Dashboard</h1>
+              <p>Welcome back! Here's your financial overview.</p>
             </div>
 
-            <button class="profile-btn" id="account-btn">
-                My Account
+            <button class="profile-btn" id="account-btn" type="button">
+              <svg
+                class="profile-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z" />
+                <path d="M4 21a8 8 0 0 1 16 0H4Z" />
+              </svg>
+              My Account
             </button>
-        </header>
+          </header>
 
-        <section class="summary-cards">
-
+          <!-- SUMMARY CARDS -->
+          <section class="summary-cards">
             <div class="card balance-card">
-                <p>Total Balance</p>
-                <h2 id="balance">₹0.00</h2>
+              <p>Total Balance</p>
+              <h2 id="balance">₹0.00</h2>
             </div>
 
             <div class="card income-card">
-                <p>Total Income</p>
-                <h2 id="income">₹0.00</h2>
+              <p>Total Income</p>
+              <h2 id="income">₹0.00</h2>
             </div>
 
             <div class="card expense-card">
-                <p>Total Expenses</p>
-                <h2 id="expenses">₹0.00</h2>
+              <p>Total Expenses</p>
+              <h2 id="expenses">₹0.00</h2>
             </div>
+          </section>
 
-        </section>
-
-        <section class="transactions">
-
+          <!-- RECENT TRANSACTIONS -->
+          <section class="transactions">
             <div class="section-heading">
-                <h2>Recent Transactions</h2>
-                <button id="add-btn">+ Add Transaction</button>
+              <h2>Recent Transactions</h2>
+              <button id="add-btn" type="button">+ Add Transaction</button>
             </div>
 
-            <div id="transaction-form" class="transaction-form hidden">
-
-                <input type="text" id="description" placeholder="Description">
-
-                <input type="number" id="amount" placeholder="Amount">
-
-                <select id="type">
-                    <option value="income">Income</option>
-                    <option value="expense">Expense</option>
-                </select>
-
-                <button id="save-btn">Save Transaction</button>
-
-            </div>
-
-            <div id="transaction-list" class="transaction-list">
-                <p class="empty-message">
-                    No transactions yet. Start by adding one!
-                </p>
-            </div>
-
-        </section>
-
-    </section>
-
-
-    <!-- TRANSACTIONS SECTION -->
-
-    
-<section id="transactions" class="page-section hidden">
-
-    <h1>Transactions</h1>
-    <p>View all your income and expenses.</p>
-
-    <div class="transaction-controls">
-        <input
-            type="text"
-            id="search-transaction"
-            placeholder="Search transactions..."
-        />
-
-        <select id="filter-transaction">
-            <option value="all">All Transactions</option>
-            <option value="income">Income Only</option>
-            <option value="expense">Expenses Only</option>
-        </select>
-    </div>
-
-    <div class="transactions">
-        <div id="all-transactions"></div>
-    </div>
-
-</section>
-
-
-
-    <!-- ANALYTICS SECTION -->
-
-    <section id="analytics" class="page-section hidden">
-
-        <h1>Analytics</h1>
-        <p>Understand where your money goes.</p>
-
-        <div class="summary-cards">
-
-            <div class="card">
-                <p>Total Transactions</p>
-                <h2 id="transaction-count">0</h2>
-            </div>
-
-            <div class="card">
-                <p>Average Expense</p>
-                <h2 id="average-expense">₹0.00</h2>
-            </div>
-
-        </div>
-
-        <div class="transactions">
-            <h2>Expense Breakdown</h2>
-            <div id="expense-breakdown"></div>
-        </div>
-
-    </section>
-
-
-    <!-- SETTINGS SECTION -->
-
-    <section id="settings" class="page-section hidden">
-
-        <h1>Settings</h1>
-        <p>Manage your Pennywise preferences.</p>
-
-        <div class="transactions">
-            <h2>Appearance</h2>
-            <p>Current theme: Dark Emerald</p>
-
-            <h2 style="margin-top:25px;">Account</h2>
-            <button class="profile-btn" id="settings-account">
-                Manage Account
-            </button>
-        </div>
-
-    </section>
-
-</main>
-
-        <!-- Header -->
-        <header class="header">
-          <div>
-            <h1>Dashboard</h1>
-            <p>Welcome back! Here's your financial overview.</p>
-          </div>
-          <button class="profile-btn" id="account-btn">My Account</button>
-        </header>
-
-        <!-- Balance Cards -->
-        <section class="summary-cards">
-          <div class="card balance-card">
-            <p>Total Balance</p>
-            <h2 id="balance">₹0.00</h2>
-          </div>
-
-          <div class="card income-card">
-            <p>Total Income</p>
-            <h2 id="income">₹0.00</h2>
-          </div>
-
-          <div class="card expense-card">
-            <p>Total Expenses</p>
-            <h2 id="expenses">₹0.00</h2>
-          </div>
-        </section>
-
-        <!-- Transactions Section -->
-        <section class="transactions">
-          <div class="section-heading">
-            <h2>Recent Transactions</h2>
-
-            <button id="add-btn">+ Add Transaction</button>
-
+            <!-- TRANSACTION FORM -->
             <div id="transaction-form" class="transaction-form hidden">
               <input type="text" id="description" placeholder="Description" />
 
-              <input type="number" id="amount" placeholder="Amount" />
+              <input
+                type="number"
+                id="amount"
+                placeholder="Amount"
+                min="0.01"
+                step="0.01"
+              />
 
               <select id="type">
                 <option value="income">Income</option>
                 <option value="expense">Expense</option>
               </select>
 
-              <button id="save-btn">Save Transaction</button>
+              <select id="category">
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Travel">Travel</option>
+                <option value="Education">Education</option>
+                <option value="Bills">Bills</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <button id="save-btn" type="button">Save Transaction</button>
+            </div>
+
+            <div id="transaction-list" class="transaction-list">
+              <p class="empty-message">
+                No transactions yet. Start by adding one!
+              </p>
+            </div>
+          </section>
+        </section>
+
+        <!-- TRANSACTIONS PAGE -->
+        <section id="transactions" class="page-section hidden">
+          <h1>Transactions</h1>
+          <p>View all your income and expenses.</p>
+
+          <div class="transaction-controls">
+            <input
+              type="text"
+              id="search-transaction"
+              placeholder="Search transactions..."
+            />
+
+            <select id="filter-transaction">
+              <option value="all">All Transactions</option>
+              <option value="income">Income Only</option>
+              <option value="expense">Expenses Only</option>
+            </select>
+          </div>
+
+          <div class="transactions">
+            <div id="all-transactions"></div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS PAGE -->
+        <section id="analytics" class="page-section hidden">
+          <h1>Analytics</h1>
+          <p>Understand where your money goes.</p>
+
+          <div class="summary-cards">
+            <div class="card">
+              <p>Total Transactions</p>
+              <h2 id="transaction-count">0</h2>
+            </div>
+
+            <div class="card">
+              <p>Average Expense</p>
+              <h2 id="average-expense">₹0.00</h2>
+            </div>
+
+            <div class="card">
+              <p>Total Income</p>
+              <h2 id="analytics-income">₹0.00</h2>
+            </div>
+
+            <div class="card">
+              <p>Total Expenses</p>
+              <h2 id="analytics-expenses">₹0.00</h2>
             </div>
           </div>
 
-          <div class="transaction-list" id="transaction-list">
-            <p class="empty-message">
-              No transactions yet. Start by adding one!
-            </p>
+          <div class="transactions">
+            <h2>Income vs Expenses</h2>
+            <div id="income-expense-chart"></div>
+          </div>
+
+          <div class="transactions">
+            <h2>Expense Breakdown</h2>
+            <div id="expense-breakdown"></div>
+          </div>
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section id="settings" class="page-section hidden">
+          <h1>Settings</h1>
+          <p>Manage your Pennywise preferences.</p>
+
+          <!-- APPEARANCE AND ACCOUNT -->
+          <div class="transactions">
+            <h2>Appearance</h2>
+            <p>Current theme: Dark Emerald</p>
+
+            <h2 style="margin-top: 25px">Account</h2>
+
+            <button class="profile-btn" id="settings-account" type="button">
+              <svg
+                class="profile-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z" />
+                <path d="M4 21a8 8 0 0 1 16 0H4Z" />
+              </svg>
+              Manage Account
+            </button>
+          </div>
+
+          <!-- MONTHLY BUDGET SETTINGS -->
+          <div class="transactions budget-section">
+            <h2>Monthly Category Budgets</h2>
+            <p>Set spending limits for your categories.</p>
+
+            <div class="budget-form">
+              <select id="budget-category">
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Travel">Travel</option>
+                <option value="Education">Education</option>
+                <option value="Bills">Bills</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <input
+                type="number"
+                id="budget-amount"
+                placeholder="Enter monthly budget"
+                min="1"
+              />
+
+              <button type="button" id="save-budget-btn">Save Budget</button>
+            </div>
+
+            <div id="budget-list">
+              <p>No budgets set yet.</p>
+            </div>
           </div>
         </section>
       </main>
     </div>
 
-    <!-- Account Modal -->
-
+    <!-- ACCOUNT MODAL -->
     <div class="modal hidden" id="account-modal">
       <div class="modal-content">
-        <button class="close-btn" id="close-modal">&times;</button>
+        <button class="close-btn" id="close-modal" type="button">
+          &times;
+        </button>
 
         <h2>Welcome to Pennywise</h2>
         <p class="modal-subtitle">Manage your personal account</p>
 
         <div class="account-tabs">
-          <button id="signup-tab" class="selected-tab">Sign Up</button>
-          <button id="login-tab">Login</button>
+          <button id="signup-tab" class="selected-tab" type="button">
+            Sign Up
+          </button>
+
+          <button id="login-tab" type="button">Login</button>
         </div>
 
-        <!-- Sign Up Form -->
-
+        <!-- SIGNUP FORM -->
         <form id="signup-form">
           <input type="text" id="user-name" placeholder="Full Name" required />
 
@@ -277,8 +281,7 @@
           <button type="submit">Create Account</button>
         </form>
 
-        <!-- Login Form -->
-
+        <!-- LOGIN FORM -->
         <form id="login-form" class="hidden">
           <input
             type="email"
@@ -301,7 +304,7 @@
       </div>
     </div>
 
-    <!-- JavaScript -->
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
   </body>
 </html>
